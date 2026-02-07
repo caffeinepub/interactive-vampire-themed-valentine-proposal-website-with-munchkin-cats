@@ -1,0 +1,13 @@
+{
+  "frontend/src/App.tsx": "Main application entry point that renders the ProposalExperience component.",
+  "frontend/src/index.css": "Global styles with custom OKLCH color system featuring cherry red and black vampire theme, custom animations (float, pulse-glow, flicker, drift, heartbeat), and gothic romantic typography.",
+  "frontend/tailwind.config.js": "Extended Tailwind configuration with custom vampire theme colors (cherry, velvet, deep-black, gothic-gray, blood-accent) and custom animations for atmospheric effects.",
+  "frontend/src/hooks/useProposalFlow.ts": "Custom React hook managing the proposal flow state including current section, story choices, interactive elements, and proposal responses with reset functionality.",
+  "frontend/src/components/ProposalExperience.tsx": "Main orchestrator component that manages section transitions, renders the appropriate section based on flow state, and displays background with ambient effects and decorative dividers.",
+  "frontend/src/components/AmbientEffects.tsx": "Atmospheric effects component rendering floating hearts and candle glow animations with randomized positions and timing for subtle ambient motion.",
+  "frontend/src/components/sections/SectionIntro.tsx": "Opening section featuring munchkin cat in vampire cape, interactive candle toggle, and gothic romantic introduction copy with no hyphens.",
+  "frontend/src/components/sections/SectionStory.tsx": "Story section with branching narrative choices (moonlight or library) that changes displayed content based on user selection, featuring gothic icons and smooth transitions.",
+  "frontend/src/components/sections/SectionKeepsakes.tsx": "Interactive keepsakes section with munchkin cat holding heart, allowing users to rearrange three gothic themed treasures (rose, bat, heart) by clicking to swap positions.",
+  "frontend/src/components/sections/SectionProposal.tsx": "Final proposal section with Yes/No interaction where No triggers playful non-blocking responses and Yes advances to completion, featuring decorative ornament divider.",
+  "frontend/src/components/CompletionView.tsx": "Completion screen shown after Yes response, displaying celebration message with both munchkin cats, heartbeat animation, replay button, and footer with caffeine.ai attribution."
+}

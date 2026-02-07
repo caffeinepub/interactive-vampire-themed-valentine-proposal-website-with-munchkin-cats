@@ -1,0 +1,60 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-07T16:15:15.540Z",
+  "summary": "Diff implements a multi section single page proposal flow with branching story choice, per section interactions, ambient motion effects, and a completion view with replay. However, the required generated images are referenced but not shown as added under the specified static assets directory, and some unrequested UI content (attribution link) and backend scaffold were introduced.",
+  "missing_requirements": [
+    {
+      "id": "REQ-7",
+      "requirement": "Include the required generated images as static assets in the frontend (store them under frontend/public/assets/generated) and render them in the UI as part of the theme.",
+      "reason": "Components reference image paths under /assets/generated, but the diff summary does not show any added files under frontend/public/assets/generated (or any image assets) to satisfy the static asset placement requirement.",
+      "evidence": [
+        "frontend/src/components/ProposalExperience.tsx",
+        "frontend/src/components/CompletionView.tsx",
+        "frontend/src/components/sections/SectionIntro.tsx",
+        "frontend/src/components/sections/SectionKeepsakes.tsx",
+        "frontend/src/components/sections/SectionStory.tsx",
+        "frontend/src/components/sections/SectionProposal.tsx"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Added a backend canister scaffold (empty actor).",
+      "reason": "BuildRequest requirements are frontend focused and do not request adding backend code; the diff adds backend/main.mo with an empty actor.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "description": "Footer attribution linking to an external site (caffeine.ai).",
+      "reason": "BuildRequest does not request an attribution footer or external link; this adds additional user facing content outside the described experience.",
+      "evidence": [
+        "frontend/src/components/CompletionView.tsx"
+      ]
+    }
+  ],
+  "confidence": 0.74,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/AmbientEffects.tsx",
+    "frontend/src/components/CompletionView.tsx",
+    "frontend/src/components/ProposalExperience.tsx",
+    "frontend/src/components/sections/SectionIntro.tsx",
+    "frontend/src/components/sections/SectionKeepsakes.tsx",
+    "frontend/src/components/sections/SectionProposal.tsx",
+    "frontend/src/components/sections/SectionStory.tsx",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useProposalFlow.ts",
+    "frontend/src/index.css",
+    "frontend/src/main.tsx",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

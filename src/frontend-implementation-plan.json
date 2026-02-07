@@ -1,0 +1,246 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Vampire Valentine proposal single page interactive experience",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Build a single page guided multi section Valentine proposal flow with subtle vampire romance vibe and munchkin cats throughout",
+      "acceptanceCriteria": [
+        "The site loads into a guided, multi section flow (at least 4 sections) that culminates in a final proposal screen.",
+        "Theme reads as vampire inspired (e.g., gothic shapes, velvet, candlelight, subtle fangs) but avoids parody elements (no cartoon Dracula tropes).",
+        "Munchkin cats appear in multiple sections in a cohesive art style."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "create",
+          "description": "Create the single page experience shell and section based flow container with clear beginning, middle, and proposal finale; compose sections that feature the required munchkin cat visuals. Use shadcn ui primitives (for example Button, Card) to keep interactions consistent and accessible. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/ProposalExperience.tsx",
+          "operation": "create",
+          "description": "Implement the guided multi section narrative structure (at least four sections plus final proposal screen) with cohesive subtle vampire styling and repeated munchkin cat motifs. Use shadcn ui components (for example Button, Card) for structured content blocks. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/sections/SectionIntro.tsx",
+          "operation": "create",
+          "description": "Create the opening section establishing the tone with subtle gothic romance visuals and a munchkin cat cameo; ensure all visible text is English and contains no hyphens."
+        },
+        {
+          "path": "frontend/src/components/sections/SectionStory.tsx",
+          "operation": "create",
+          "description": "Create a middle story beat section with cute twisted vampire romance mood and munchkin cat art; ensure all visible text is English and contains no hyphens."
+        },
+        {
+          "path": "frontend/src/components/sections/SectionKeepsakes.tsx",
+          "operation": "create",
+          "description": "Create a mid late section that highlights interactive keepsakes and themed ornaments with munchkin cats; ensure all visible text is English and contains no hyphens."
+        },
+        {
+          "path": "frontend/src/components/sections/SectionProposal.tsx",
+          "operation": "create",
+          "description": "Create the final proposal section layout that leads into the Yes or No interaction; ensure all visible text is English and contains no hyphens."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Add choice driven branching, per section micro interactions with animation, and a final Yes or No where No is playful and non blocking",
+      "acceptanceCriteria": [
+        "There is a visible branching interaction (user makes choices and the displayed copy changes based on the choice).",
+        "Each section includes at least one interactive element with animation or state change.",
+        "Final proposal screen includes Yes and No; selecting No does not navigate away or dead end the user and provides an alternate prompt or cute reaction."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useProposalFlow.ts",
+          "operation": "create",
+          "description": "Create a React state hook to manage section progression, branching choices, and replay logic (including handling No as a playful alternate prompt without ending the experience)."
+        },
+        {
+          "path": "frontend/src/components/sections/SectionStory.tsx",
+          "operation": "modify",
+          "description": "Add visible branching dialogue choices that change displayed copy based on user selection, plus at least one animated micro interaction (for example a clickable object reveal or hover state) using shadcn ui Button where appropriate. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/sections/SectionIntro.tsx",
+          "operation": "modify",
+          "description": "Add at least one playful micro interaction with animation or state change (for example hover reveal or clickable candle glow toggle) and keep it mobile friendly."
+        },
+        {
+          "path": "frontend/src/components/sections/SectionKeepsakes.tsx",
+          "operation": "modify",
+          "description": "Add at least one playful micro interaction (for example draggable charm, tap to rearrange icons, or click to animate a heart) with smooth animation and clear feedback."
+        },
+        {
+          "path": "frontend/src/components/sections/SectionProposal.tsx",
+          "operation": "modify",
+          "description": "Implement the Yes and No interaction: Yes advances to completion state; No triggers a cute non blocking response and keeps the proposal available. Use shadcn ui Button for consistent controls. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/ProposalExperience.tsx",
+          "operation": "modify",
+          "description": "Wire the hook driven branching state into section rendering so the user can make choices and see the narrative adapt without navigation."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Apply cohesive cherry red and black gothic romantic visual design with strong typography that feels cute and handmade",
+      "acceptanceCriteria": [
+        "Primary palette uses cherry red and black prominently; neutral accents are used sparingly for readability.",
+        "Typography and spacing feel intentional and consistent across sections.",
+        "The overall look is cohesive and does not default to a standard boilerplate layout."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "create",
+          "description": "Define global theme variables and base styles using cherry red and black as primary colors, plus typographic hierarchy and spacing rules; keep the look subtle gothic romantic and cute rather than template like."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend the Tailwind theme with named colors for cherry red and deep black plus complementary neutrals, and add any needed keyframes for subtle gothic ambience (for example candle flicker glow) used across sections."
+        },
+        {
+          "path": "frontend/src/components/ProposalExperience.tsx",
+          "operation": "modify",
+          "description": "Apply consistent layout, spacing, and typographic hierarchy across all sections; use shadcn ui typography friendly components (for example Card) as needed for cohesive presentation. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Ensure all user facing copy is English and contains no hyphens anywhere",
+      "acceptanceCriteria": [
+        "No UI text includes the '-' character.",
+        "All visible text is in English."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/ProposalExperience.tsx",
+          "operation": "modify",
+          "description": "Audit and enforce that all user facing strings across the experience are English and contain no hyphens; centralize copy in a single constant map to simplify verification."
+        },
+        {
+          "path": "frontend/src/components/sections/SectionIntro.tsx",
+          "operation": "modify",
+          "description": "Ensure all headings, buttons, and microcopy are English and contain no hyphens."
+        },
+        {
+          "path": "frontend/src/components/sections/SectionStory.tsx",
+          "operation": "modify",
+          "description": "Ensure all branching choice labels and resulting copy are English and contain no hyphens."
+        },
+        {
+          "path": "frontend/src/components/sections/SectionKeepsakes.tsx",
+          "operation": "modify",
+          "description": "Ensure all interactive prompts and tooltips are English and contain no hyphens."
+        },
+        {
+          "path": "frontend/src/components/sections/SectionProposal.tsx",
+          "operation": "modify",
+          "description": "Ensure proposal question, Yes and No labels, and the playful No response text are English and contain no hyphens."
+        },
+        {
+          "path": "frontend/src/components/CompletionView.tsx",
+          "operation": "create",
+          "description": "Create the completion view with English only closing copy and no hyphens; include an optional replay control label without hyphens."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Add subtle atmospheric motion design with animated section transitions, ambient effects, and smooth responsive interactions on desktop and mobile",
+      "acceptanceCriteria": [
+        "Transitions between major sections are animated.",
+        "Ambient visual effects are present but do not significantly impact readability or performance.",
+        "Layout and interactions remain usable on small screens without horizontal scrolling."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/AmbientEffects.tsx",
+          "operation": "create",
+          "description": "Create a lightweight ambient layer (for example floating hearts, drifting petals, soft candle glow pulses) that is subtle, performant, and respects reduced motion preferences."
+        },
+        {
+          "path": "frontend/src/components/ProposalExperience.tsx",
+          "operation": "modify",
+          "description": "Add animated transitions between major sections (for example fade and slide) and ensure interactions feel smooth on touch and mouse without horizontal scrolling on small screens."
+        },
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Add motion design support styles (for example reduced motion handling, smooth focus states, and keyframe helpers) while keeping readability high and visuals subtle."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Add a completion state after Yes with a sweet closing message and a replay button that restarts the experience",
+      "acceptanceCriteria": [
+        "Selecting Yes shows a distinct completion view with closing text.",
+        "A replay control resets the experience state to the initial section."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/CompletionView.tsx",
+          "operation": "modify",
+          "description": "Implement the distinct completion UI shown after Yes with closing message and a replay control; use shadcn ui Button for the replay control. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useProposalFlow.ts",
+          "operation": "modify",
+          "description": "Add completion state handling and a reset function that returns the experience to the initial section and clears branching choices."
+        },
+        {
+          "path": "frontend/src/components/ProposalExperience.tsx",
+          "operation": "modify",
+          "description": "Wire Yes to show the completion view and wire replay to reset the flow back to the start without page reload."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Add the required generated images as static frontend assets and render them throughout the experience",
+      "acceptanceCriteria": [
+        "All generated images are placed under frontend/public/assets/generated.",
+        "Images are referenced directly from the frontend and displayed in the experience."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/public/assets/generated/bg-velvet-candle.dim_1920x1080.png",
+          "operation": "create",
+          "description": "Add the generated image asset at frontend/public/assets/generated/bg-velvet-candle.dim_1920x1080.png and ensure it is used as the primary background texture in the experience."
+        },
+        {
+          "path": "frontend/public/assets/generated/cat-vampire-cape.dim_1024x1024.png",
+          "operation": "create",
+          "description": "Add the generated image asset at frontend/public/assets/generated/cat-vampire-cape.dim_1024x1024.png and render it in at least one early or mid section."
+        },
+        {
+          "path": "frontend/public/assets/generated/cat-heart-gothic.dim_1024x1024.png",
+          "operation": "create",
+          "description": "Add the generated image asset at frontend/public/assets/generated/cat-heart-gothic.dim_1024x1024.png and render it in at least one mid or late section."
+        },
+        {
+          "path": "frontend/public/assets/generated/icons-gothic-set.dim_512x512.png",
+          "operation": "create",
+          "description": "Add the generated image asset at frontend/public/assets/generated/icons-gothic-set.dim_512x512.png and use it as decorative interactive or ambient UI accents across sections."
+        },
+        {
+          "path": "frontend/public/assets/generated/divider-ornament.dim_1600x200.png",
+          "operation": "create",
+          "description": "Add the generated image asset at frontend/public/assets/generated/divider-ornament.dim_1600x200.png and use it as a cohesive section divider."
+        },
+        {
+          "path": "frontend/src/components/ProposalExperience.tsx",
+          "operation": "modify",
+          "description": "Reference and render the generated images from frontend/public/assets/generated/bg-velvet-candle.dim_1920x1080.png, frontend/public/assets/generated/cat-vampire-cape.dim_1024x1024.png, frontend/public/assets/generated/cat-heart-gothic.dim_1024x1024.png, frontend/public/assets/generated/icons-gothic-set.dim_512x512.png, and frontend/public/assets/generated/divider-ornament.dim_1600x200.png within the flow. Use shadcn ui components where appropriate for layout and controls. Verify the component's usage instructions before implementing."
+        }
+      ]
+    }
+  ]
+}

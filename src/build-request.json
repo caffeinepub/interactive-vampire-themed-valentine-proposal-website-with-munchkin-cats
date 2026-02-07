@@ -1,0 +1,161 @@
+{
+  "kind": "build_request",
+  "title": "Interactive vampire themed Valentine proposal website with munchkin cats",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create a single page interactive Valentine proposal experience with a clear beginning, middle, and final proposal moment, using a subtle vampire theme (romantic, a bit twisted, not corny) and featuring adorable munchkin cats throughout.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Create a website, A valentine proposal, Make it seem like it was made by a human, It should be vampire themed but not too corny, a bit twisted and make it adorable with munchkin cats, make it very interactable"
+        ]
+      },
+      "acceptanceCriteria": [
+        "The site loads into a guided, multi section flow (at least 4 sections) that culminates in a final proposal screen.",
+        "Theme reads as vampire inspired (e.g., gothic shapes, velvet, candlelight, subtle fangs) but avoids parody elements (no cartoon Dracula tropes).",
+        "Munchkin cats appear in multiple sections in a cohesive art style."
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Implement high interactivity across the page, including at minimum: (1) a choice driven dialogue or story beats, (2) at least one playful micro interaction per section (e.g., hover reveals, draggable items, clickable objects that animate), and (3) a final Yes or No interaction where No triggers a playful, non blocking response and does not end the experience.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "make it very interactable"
+        ]
+      },
+      "acceptanceCriteria": [
+        "There is a visible branching interaction (user makes choices and the displayed copy changes based on the choice).",
+        "Each section includes at least one interactive element with animation or state change.",
+        "Final proposal screen includes Yes and No; selecting No does not navigate away or dead end the user and provides an alternate prompt or cute reaction."
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Apply a cohesive visual theme using cherry red and black as primary colors, with strong typographic hierarchy and gothic romantic styling that still feels cute and handmade (avoid a generic template look).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "use colours like cherry red and black when possible"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Primary palette uses cherry red and black prominently; neutral accents are used sparingly for readability.",
+        "Typography and spacing feel intentional and consistent across sections.",
+        "The overall look is cohesive and does not default to a standard boilerplate layout."
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Ensure all user facing copy uses English and contains no hyphens anywhere (including button labels, headings, and microcopy).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Use English for any user-facing text in the build request.",
+          "dont use hyphens"
+        ]
+      },
+      "acceptanceCriteria": [
+        "No UI text includes the '-' character.",
+        "All visible text is in English."
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Add atmospheric but subtle motion design: section transitions, gentle ambient effects (e.g., floating hearts, drifting petals, candle flicker style glow), and responsive interactions that feel smooth on both desktop and mobile.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Make it seem like it was made by a human",
+          "make it very interactable"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Transitions between major sections are animated.",
+        "Ambient visual effects are present but do not significantly impact readability or performance.",
+        "Layout and interactions remain usable on small screens without horizontal scrolling."
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Add a final completion state after Yes is selected that shows a sweet closing message and an optional replay button that restarts the experience from the beginning.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "A valentine proposal"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Selecting Yes shows a distinct completion view with closing text.",
+        "A replay control resets the experience state to the initial section."
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Include the required generated images as static assets in the frontend (store them under frontend/public/assets/generated) and render them in the UI as part of the theme.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All generated images are placed under frontend/public/assets/generated.",
+        "Images are referenced directly from the frontend and displayed in the experience."
+      ]
+    }
+  ],
+  "constraints": [
+    "Do not use hyphens in any user facing text.",
+    "Use cherry red and black prominently in the visual design.",
+    "Keep the vampire theme subtle and not corny.",
+    "Frontend immutable paths must not be edited: frontend/src/hooks/useInternetIdentity.ts, frontend/src/hooks/useInternetIdentity.tsx, frontend/src/hooks/useActor.ts, frontend/src/main.tsx, frontend/src/components/ui."
+  ],
+  "nonGoals": [
+    "Do not implement third party authentication beyond Internet Identity.",
+    "Do not add external databases or third party backends.",
+    "Do not add real time features such as WebSockets or live chat.",
+    "Do not add payment processing or commerce features."
+  ],
+  "imageRequirements": {
+    "required": [
+      "Gothic romantic background texture with subtle velvet and candle glow, cherry red and black palette (bg-velvet-candle.dim_1920x1080.png)",
+      "Cute munchkin cat illustration with tiny vampire cape and subtle fangs, not corny, clean cohesive style (cat-vampire-cape.dim_1024x1024.png)",
+      "Cute munchkin cat illustration holding a cherry red heart, slightly twisted gothic vibe, cohesive style (cat-heart-gothic.dim_1024x1024.png)",
+      "Small decorative icon set of 3 elements: bat silhouette, tiny heart, and rose thorn motif in the same style (icons-gothic-set.dim_512x512.png)",
+      "Cute gothic style divider ornament in cherry red and black (divider-ornament.dim_1600x200.png)"
+    ],
+    "edits": []
+  },
+  "userProfileUpdate": {
+    "goalsToAdd": [],
+    "goalsToRemove": [],
+    "preferencesToAdd": [],
+    "preferencesToRemove": [],
+    "miscToAdd": [],
+    "miscToRemove": [],
+    "fieldsToSet": {},
+    "fieldsToDelete": []
+  }
+}

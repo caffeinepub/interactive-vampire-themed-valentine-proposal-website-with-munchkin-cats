@@ -1,0 +1,192 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --radius: 0.625rem;
+        --background: 0.08 0 0;
+        --foreground: 0.98 0.02 15;
+        --card: 0.12 0.01 0;
+        --card-foreground: 0.98 0.02 15;
+        --popover: 0.12 0.01 0;
+        --popover-foreground: 0.98 0.02 15;
+        --primary: 0.55 0.22 15;
+        --primary-foreground: 0.98 0 0;
+        --secondary: 0.18 0.01 0;
+        --secondary-foreground: 0.98 0.02 15;
+        --muted: 0.18 0.01 0;
+        --muted-foreground: 0.65 0.01 0;
+        --accent: 0.55 0.22 15;
+        --accent-foreground: 0.98 0 0;
+        --destructive: 0.55 0.22 15;
+        --destructive-foreground: 0.98 0 0;
+        --border: 0.25 0.02 0;
+        --input: 0.25 0.02 0;
+        --ring: 0.55 0.22 15;
+        --chart-1: 0.55 0.22 15;
+        --chart-2: 0.45 0.18 340;
+        --chart-3: 0.35 0.12 0;
+        --chart-4: 0.65 0.15 25;
+        --chart-5: 0.50 0.20 350;
+        
+        /* Custom vampire theme colors */
+        --cherry-red: 0.55 0.22 15;
+        --deep-black: 0.08 0 0;
+        --velvet-red: 0.45 0.18 15;
+        --gothic-gray: 0.35 0.01 0;
+        --blood-accent: 0.50 0.25 20;
+    }
+
+    .dark {
+        --background: 0.08 0 0;
+        --foreground: 0.98 0.02 15;
+        --card: 0.12 0.01 0;
+        --card-foreground: 0.98 0.02 15;
+        --popover: 0.12 0.01 0;
+        --popover-foreground: 0.98 0.02 15;
+        --primary: 0.55 0.22 15;
+        --primary-foreground: 0.98 0 0;
+        --secondary: 0.18 0.01 0;
+        --secondary-foreground: 0.98 0.02 15;
+        --muted: 0.18 0.01 0;
+        --muted-foreground: 0.65 0.01 0;
+        --accent: 0.55 0.22 15;
+        --accent-foreground: 0.98 0 0;
+        --destructive: 0.55 0.22 15;
+        --destructive-foreground: 0.98 0 0;
+        --border: 0.25 0.02 0;
+        --input: 0.25 0.02 0;
+        --ring: 0.55 0.22 15;
+    }
+
+    * {
+        @apply border-border;
+    }
+    
+    body {
+        @apply bg-background text-foreground;
+        font-family: 'Georgia', 'Garamond', serif;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+        font-family: 'Cinzel', 'Georgia', serif;
+        letter-spacing: 0.02em;
+    }
+}
+
+@layer utilities {
+    .text-cherry {
+        color: oklch(var(--cherry-red));
+    }
+    
+    .bg-cherry {
+        background-color: oklch(var(--cherry-red));
+    }
+    
+    .text-velvet {
+        color: oklch(var(--velvet-red));
+    }
+    
+    .bg-velvet {
+        background-color: oklch(var(--velvet-red));
+    }
+    
+    .border-cherry {
+        border-color: oklch(var(--cherry-red));
+    }
+    
+    .glow-cherry {
+        box-shadow: 0 0 20px oklch(var(--cherry-red) / 0.3);
+    }
+    
+    .glow-cherry-strong {
+        box-shadow: 0 0 30px oklch(var(--cherry-red) / 0.5);
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+@keyframes pulse-glow {
+    0%, 100% {
+        opacity: 0.6;
+        filter: blur(8px);
+    }
+    50% {
+        opacity: 1;
+        filter: blur(12px);
+    }
+}
+
+@keyframes flicker {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.8;
+    }
+}
+
+@keyframes drift {
+    0% {
+        transform: translate(0, 0) rotate(0deg);
+    }
+    33% {
+        transform: translate(30px, -30px) rotate(120deg);
+    }
+    66% {
+        transform: translate(-20px, 20px) rotate(240deg);
+    }
+    100% {
+        transform: translate(0, 0) rotate(360deg);
+    }
+}
+
+@keyframes heartbeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+    10%, 30% {
+        transform: scale(1.1);
+    }
+    20%, 40% {
+        transform: scale(1);
+    }
+}
+
+.animate-float {
+    animation: float 6s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+    animation: pulse-glow 3s ease-in-out infinite;
+}
+
+.animate-flicker {
+    animation: flicker 2s ease-in-out infinite;
+}
+
+.animate-drift {
+    animation: drift 20s linear infinite;
+}
+
+.animate-heartbeat {
+    animation: heartbeat 2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .animate-float,
+    .animate-pulse-glow,
+    .animate-flicker,
+    .animate-drift,
+    .animate-heartbeat {
+        animation: none;
+    }
+}
